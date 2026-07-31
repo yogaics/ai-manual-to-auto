@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GroceryGist — snap a receipt, understand your spend</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>🧾 GroceryGist</h1>
+        <p class="sub">Snap a grocery receipt. AI parses it, tracks your spend, and tells you what it means.</p>
+      </header>
+
+      <section class="uploader">
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept="image/*" capture="environment" hidden />
+          <span id="droptext">📷 Tap to add a receipt photo</span>
+        </label>
+        <p id="upstatus" class="muted"></p>
+      </section>
+
+      <section class="totals">
+        <div class="stat">
+          <div class="stat-label">Total spend<span id="scope"></span></div>
+          <div id="total" class="stat-value">—</div>
+        </div>
+        <select id="month" class="month"><option value="">All time</option></select>
+      </section>
+
+      <section id="breakdown" class="breakdown"></section>
+
+      <section class="ai">
+        <div class="ai-row">
+          <button id="summary" class="primary">✨ AI spend summary</button>
+          <div id="weekly" class="muted"></div>
+        </div>
+        <div id="summaryout" class="ai-out hidden"></div>
+        <form id="askform" class="askbar">
+          <input id="question" type="text" placeholder="Ask e.g. “How much on snacks?” or “What was my priciest item?”" />
+          <button type="submit">Ask</button>
+        </form>
+        <div id="answerout" class="ai-out hidden"></div>
+      </section>
+
+      <h2 class="lh">Receipts</h2>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="muted empty">No receipts yet — add one above.</p>
+
+      <footer>Powered by <b>Amazon Bedrock (Nova)</b> · S3 · Lambda · API Gateway · DynamoDB · EventBridge</footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

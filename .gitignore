@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+terraform/build/
+*.zip
+
+# Terraform state & local dirs (may contain account id, ARNs, sensitive attributes)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform variable files — local settings like aws_profile; never commit
+*.tfvars
+!*.tfvars.example
+
+# OS
+.DS_Store

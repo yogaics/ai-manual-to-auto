@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and set your own values.
+aws_profile = "default"
+
+# Optional weekly-summary email (both must be SES-verified identities):
+# email_to   = "you@example.com"
+# email_from = "you@example.com"
