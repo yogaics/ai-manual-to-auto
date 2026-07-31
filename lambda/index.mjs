@@ -154,9 +154,12 @@ async function handleS3(event) {
       const bytes = await obj.Body.transformToByteArray();
 
       const parsed = await extractReceipt(bytes, fmt);
-      const itemsSum = (parsed.items || []).reduce((s, i) => s + (Number(i.price) || 0), 0);
+      const items = parsed.items || [];
+      const itemsSum = items.reduce((s, i) => s + (Number(i.price) || 0), 0);
       const total = Number(parsed.total) || itemsSum;
-      const flagged = Math.abs(itemsSum - total) > Math.max(1, total * 0.02); // mismatch > 2%
+      // Real receipts have tax/discounts/rounding, so item-sum rarely equals total.
+      // Only flag a likely bad read: no items, or item-sum wildly off (>30%) from the total.
+      const flagged = items.length === 0 || (total > 0 && Math.abs(itemsSum - total) / total > 0.3);
       const month = (parsed.date || new Date().toISOString().slice(0, 10)).slice(0, 7);
 
       await ddb.send(new UpdateCommand({
@@ -193,8 +196,10 @@ async function extractReceipt(bytes, format) {
     '{"store":string,"date":"YYYY-MM-DD","currency":string,' +
     '"items":[{"name":string,"category":string,"price":number}],"total":number}. ' +
     "Convert any date format to YYYY-MM-DD. price and total are numbers without thousands separators. " +
+    "total = the FINAL grand total actually paid (after tax and discounts), as printed on the receipt. " +
+    "items = the purchased products only; do NOT include subtotal, tax, discount, cash, or change lines. " +
     "category MUST be one of: " + CATEGORIES.join(", ") + ". " +
-    "Ignore non-item lines (subtotal, tax, cash, change). If unreadable, return empty items and total 0.";
+    "If the image is not a readable receipt, return empty items and total 0.";
   const resp = await bedrock.send(new ConverseCommand({
     modelId: MODEL_ID,
     messages: [{ role: "user", content: [{ image: { format, source: { bytes } } }, { text: prompt }] }],

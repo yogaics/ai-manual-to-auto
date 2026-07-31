@@ -59,8 +59,8 @@ async function pollParsed(id) {
     const { receipts } = await api("/api/receipts");
     const r = receipts.find((x) => x.id === id);
     if (r && r.status !== "pending") {
-      setUp(r.status === "error" ? "Couldn't read that one — try a clearer photo." :
-            r.status === "flagged" ? "Added (totals didn't match — check it)." : "Added ✓");
+      setUp(r.status === "error" ? "Couldn't read that one — try a clearer, straight-on photo." :
+            r.status === "flagged" ? "Added ✓ (couldn't fully verify the total — worth a glance)" : "Added ✓");
       currentMonth = ""; $("#month").value = "";
       load();
       return;
