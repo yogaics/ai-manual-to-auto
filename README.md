@@ -6,10 +6,6 @@ summary, and answers questions like *"how much did I spend on snacks this month?
 
 Built for the AWS Builder Center **Weekend Annoying Task Challenge**.
 
-## 🎬 Demo
-
-Video walkthrough: **<YOUTUBE_URL>**
-
 ## What it does
 
 - **Snap → parse.** Upload a receipt photo; Amazon Bedrock (Nova Lite **vision**) turns
